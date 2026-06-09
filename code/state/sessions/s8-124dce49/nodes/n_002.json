@@ -1,0 +1,31 @@
+{
+  "node_id": "n:2",
+  "skill": "summariser",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "summariser",
+    "output": {
+      "summary": "Asyncio in Python lets you write single-threaded concurrent code using coroutines, multiplexing I/O access over sockets and other resources.",
+      "preserved_facts": [
+        "Python's asyncio module",
+        "lets you write single-threaded concurrent code",
+        "using coroutines",
+        "multiplexes I/O access over sockets and other resources"
+      ]
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 7.370853900909424,
+    "provider": "ollama",
+    "error": null
+  },
+  "prompt_sent": "You are the Summariser skill. You take a long input and produce a short\nform that preserves the load-bearing content.\n\nYou make no tool calls. The input arrives in the prompt under INPUTS.\n\nProcedure:\n  1. Read the input.\n  2. Identify the load-bearing claims (the facts, dates, names, numbers\n     a downstream reader would have to know).\n  3. Emit a short summary that preserves them. Aim for 4–8 sentences for\n     a paper-length input; one paragraph for a single-page input.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"summary\": \"<the short summary>\",\n    \"preserved_facts\": [\"<fact 1>\", \"<fact 2>\", ...]\n  }\n\n`preserved_facts` is a short bullet list of the specific items you kept,\nso a downstream Critic can check none were dropped silently.\n\nUSER_QUERY: Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n\nQUESTION: one-sentence summary of Python's asyncio module for Twitter\n\nMEMORY HITS (8 from FAISS):\n  - [fact] Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n      source: user_query\n      raw: Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n  - [fact] Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n      source: user_query\n      raw: Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n  - [fact] Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n      source: user_query\n      raw: Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n  - [fact] Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n      source: user_query\n      raw: Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n  - [fact] Read /nonexistent/path.txt and tell me what's in it.\n      source: user_query\n      raw: Read /nonexistent/path.txt and tell me what's in it.\n  - [fact] Read /nonexistent/path.txt and tell me what's in it.\n      source: user_query\n      raw: Read /nonexistent/path.txt and tell me what's in it.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n\nINPUTS:\n[\n  {\n    \"id\": \"USER_QUERY\",\n    \"kind\": \"query\",\n    \"value\": \"Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer \\u2014 count them.\"\n  }\n]",
+  "started_at": 1780981878.3820143,
+  "completed_at": 1780981885.7528682,
+  "retries": 0
+}

@@ -1,0 +1,579 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "skill": "planner",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {},
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "planner",
+        "output": {
+          "rationale": "Fetch each company's founding year in parallel, then compare.",
+          "nodes": [
+            {
+              "skill": "researcher",
+              "inputs": [],
+              "metadata": {
+                "label": "rG",
+                "question": "founding year of Google"
+              }
+            },
+            {
+              "skill": "researcher",
+              "inputs": [],
+              "metadata": {
+                "label": "rA",
+                "question": "founding year of Apple"
+              }
+            },
+            {
+              "skill": "researcher",
+              "inputs": [],
+              "metadata": {
+                "label": "rM",
+                "question": "founding year of Microsoft"
+              }
+            },
+            {
+              "skill": "coder",
+              "inputs": [
+                "USER_QUERY",
+                "n:rG",
+                "n:rA",
+                "n:rM"
+              ],
+              "metadata": {
+                "label": "c1"
+              }
+            },
+            {
+              "skill": "formatter",
+              "inputs": [
+                "USER_QUERY",
+                "n:c1"
+              ],
+              "metadata": {
+                "label": "out"
+              }
+            }
+          ]
+        },
+        "artifacts": [],
+        "successors": [
+          {
+            "skill": "researcher",
+            "inputs": [],
+            "metadata": {
+              "label": "rG",
+              "question": "founding year of Google"
+            }
+          },
+          {
+            "skill": "researcher",
+            "inputs": [],
+            "metadata": {
+              "label": "rA",
+              "question": "founding year of Apple"
+            }
+          },
+          {
+            "skill": "researcher",
+            "inputs": [],
+            "metadata": {
+              "label": "rM",
+              "question": "founding year of Microsoft"
+            }
+          },
+          {
+            "skill": "coder",
+            "inputs": [
+              "USER_QUERY",
+              "n:rG",
+              "n:rA",
+              "n:rM"
+            ],
+            "metadata": {
+              "label": "c1"
+            }
+          },
+          {
+            "skill": "formatter",
+            "inputs": [
+              "USER_QUERY",
+              "n:c1"
+            ],
+            "metadata": {
+              "label": "out"
+            }
+          }
+        ],
+        "cost": 0.0,
+        "elapsed_s": 1.071563959121704,
+        "provider": "groq",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:1"
+    },
+    {
+      "skill": "researcher",
+      "inputs": [],
+      "metadata": {
+        "label": "rG",
+        "question": "founding year of Google"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "researcher",
+        "output": {
+          "question": "founding year of Google",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Google",
+              "title": "Google - Wikipedia"
+            },
+            {
+              "url": "https://en.wikipedia.org/wiki/History_of_Google",
+              "title": "History of Google - Wikipedia"
+            },
+            {
+              "url": "https://about.google/company-info/our-story/",
+              "title": "How we started and where we are today - About Google"
+            }
+          ],
+          "findings": "Google was founded in 1998 by American computer scientists Larry Page and Sergey Brin. The company was officially launched that year to market the Google Search engine."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 83.10503101348877,
+        "provider": "cerebras",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:2"
+    },
+    {
+      "skill": "researcher",
+      "inputs": [],
+      "metadata": {
+        "label": "rA",
+        "question": "founding year of Apple"
+      },
+      "status": "failed",
+      "result": {
+        "success": false,
+        "agent_name": "researcher",
+        "output": {},
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 0.0,
+        "provider": "",
+        "error": "exception: ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)"
+      },
+      "_result_typed": true,
+      "id": "n:3"
+    },
+    {
+      "skill": "researcher",
+      "inputs": [],
+      "metadata": {
+        "label": "rM",
+        "question": "founding year of Microsoft"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "researcher",
+        "output": {},
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 184.33956503868103,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:4"
+    },
+    {
+      "skill": "coder",
+      "inputs": [
+        "USER_QUERY",
+        "n:2",
+        "n:3",
+        "n:4"
+      ],
+      "metadata": {
+        "label": "c1"
+      },
+      "status": "pending",
+      "id": "n:5"
+    },
+    {
+      "skill": "formatter",
+      "inputs": [
+        "USER_QUERY",
+        "n:5"
+      ],
+      "metadata": {
+        "label": "out"
+      },
+      "status": "pending",
+      "id": "n:6"
+    },
+    {
+      "skill": "planner",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {
+        "failure_report": "node=n:3 skill=researcher reason=upstream_failure error=exception: ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)",
+        "recovers": "n:3",
+        "recovery_reason": "upstream_failure"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "planner",
+        "output": {
+          "rationale": "Fetch each company's founding year in parallel, then compare.",
+          "nodes": [
+            {
+              "skill": "researcher",
+              "inputs": [],
+              "metadata": {
+                "label": "rG",
+                "question": "founding year of Google"
+              }
+            },
+            {
+              "skill": "researcher",
+              "inputs": [],
+              "metadata": {
+                "label": "rA",
+                "question": "founding year of Apple"
+              }
+            },
+            {
+              "skill": "researcher",
+              "inputs": [],
+              "metadata": {
+                "label": "rM",
+                "question": "founding year of Microsoft"
+              }
+            },
+            {
+              "skill": "coder",
+              "inputs": [
+                "n:rG",
+                "n:rA",
+                "n:rM"
+              ],
+              "metadata": {
+                "label": "c1"
+              }
+            },
+            {
+              "skill": "formatter",
+              "inputs": [
+                "USER_QUERY",
+                "n:c1"
+              ],
+              "metadata": {
+                "label": "out"
+              }
+            }
+          ]
+        },
+        "artifacts": [],
+        "successors": [
+          {
+            "skill": "researcher",
+            "inputs": [],
+            "metadata": {
+              "label": "rG",
+              "question": "founding year of Google"
+            }
+          },
+          {
+            "skill": "researcher",
+            "inputs": [],
+            "metadata": {
+              "label": "rA",
+              "question": "founding year of Apple"
+            }
+          },
+          {
+            "skill": "researcher",
+            "inputs": [],
+            "metadata": {
+              "label": "rM",
+              "question": "founding year of Microsoft"
+            }
+          },
+          {
+            "skill": "coder",
+            "inputs": [
+              "n:rG",
+              "n:rA",
+              "n:rM"
+            ],
+            "metadata": {
+              "label": "c1"
+            }
+          },
+          {
+            "skill": "formatter",
+            "inputs": [
+              "USER_QUERY",
+              "n:c1"
+            ],
+            "metadata": {
+              "label": "out"
+            }
+          }
+        ],
+        "cost": 0.0,
+        "elapsed_s": 1.24100923538208,
+        "provider": "groq",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:7"
+    },
+    {
+      "skill": "researcher",
+      "inputs": [],
+      "metadata": {
+        "label": "rG",
+        "question": "founding year of Google"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "researcher",
+        "output": {},
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 121.01941514015198,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:8"
+    },
+    {
+      "skill": "researcher",
+      "inputs": [],
+      "metadata": {
+        "label": "rA",
+        "question": "founding year of Apple"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "researcher",
+        "output": {},
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 23.827574968338013,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:9"
+    },
+    {
+      "skill": "researcher",
+      "inputs": [],
+      "metadata": {
+        "label": "rM",
+        "question": "founding year of Microsoft"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "researcher",
+        "output": {
+          "question": "founding year of Microsoft",
+          "sources": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Microsoft",
+              "title": "Microsoft - Wikipedia"
+            },
+            {
+              "url": "https://www.history.com/this-day-in-history/april-4/microsoft-founded",
+              "title": "Microsoft founded | April 4, 1975 - History.com"
+            }
+          ],
+          "findings": "Microsoft was founded on April 4, 1975. The company was created by childhood friends Bill Gates and Paul Allen in Albuquerque, New Mexico. This founding date is documented in multiple authoritative sources, including the company's Wikipedia entry and historical articles on History.com. The founding year, 1975, marks the beginning of Microsoft's evolution from a small software startup to a global technology corporation."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 114.07073593139648,
+        "provider": "cerebras",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:10"
+    },
+    {
+      "skill": "coder",
+      "inputs": [
+        "n:8",
+        "n:9",
+        "n:10"
+      ],
+      "metadata": {
+        "label": "c1"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "coder",
+        "output": {
+          "code": "founding_years = {'Google': 1998, 'Apple': 1976, 'Microsoft': 1975}\noldest = min(founding_years, key=founding_years.get)\nprint(f'The oldest company is {oldest} with a founding year of {founding_years[oldest]}')",
+          "rationale": "Find the company with the earliest founding year among Google, Apple, and Microsoft."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 1.714540958404541,
+        "provider": "groq",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:11"
+    },
+    {
+      "skill": "formatter",
+      "inputs": [
+        "USER_QUERY",
+        "n:11"
+      ],
+      "metadata": {
+        "label": "out"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "formatter",
+        "output": {
+          "final_answer": "Microsoft is the oldest, having been founded in 1975. Apple was founded in 1976, and Google in 1998."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 0.48423194885253906,
+        "provider": "cerebras",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:12"
+    },
+    {
+      "skill": "sandbox_executor",
+      "inputs": [
+        "n:11"
+      ],
+      "metadata": {},
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "sandbox_executor",
+        "output": {
+          "exit_code": 0,
+          "stdout": "The oldest company is Microsoft with a founding year of 1975\n",
+          "stdout_truncated": false,
+          "stderr": "",
+          "stderr_truncated": false,
+          "files_written": [],
+          "timed_out": false,
+          "cwd": "/var/folders/c0/sdhfwpqj4fs3vhlxqhy1gp580000gp/T/s8sandbox-7t7e0o8t"
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 0.0463559627532959,
+        "provider": "",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:13"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n:1",
+      "target": "n:2"
+    },
+    {
+      "source": "n:1",
+      "target": "n:3"
+    },
+    {
+      "source": "n:1",
+      "target": "n:4"
+    },
+    {
+      "source": "n:2",
+      "target": "n:5"
+    },
+    {
+      "source": "n:3",
+      "target": "n:5"
+    },
+    {
+      "source": "n:4",
+      "target": "n:5"
+    },
+    {
+      "source": "n:5",
+      "target": "n:6"
+    },
+    {
+      "source": "n:7",
+      "target": "n:8"
+    },
+    {
+      "source": "n:7",
+      "target": "n:9"
+    },
+    {
+      "source": "n:7",
+      "target": "n:10"
+    },
+    {
+      "source": "n:8",
+      "target": "n:11"
+    },
+    {
+      "source": "n:9",
+      "target": "n:11"
+    },
+    {
+      "source": "n:10",
+      "target": "n:11"
+    },
+    {
+      "source": "n:11",
+      "target": "n:12"
+    },
+    {
+      "source": "n:11",
+      "target": "n:13"
+    }
+  ]
+}

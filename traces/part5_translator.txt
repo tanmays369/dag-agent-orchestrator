@@ -1,0 +1,14 @@
+
+══════════════════════════════════════════════════════════════════════════════
+session s8-4fc374d0  ─  query: Translate 'The quick brown fox jumps over the lazy dog' to French.
+══════════════════════════════════════════════════════════════════════════════
+[memory.read] 8 hit(s) visible to every skill this run
+[memory.remember] classifier failed (HTTPStatusError("Server error '503 Service Unavailable' for url 'http://localhost:8108/v1/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503")); falling back to fact-write
+[n:1] planner            complete (12.8s)
+[n:2] translator         complete (7.5s)
+[n:3] formatter          complete (5.9s)
+
+══════════════════════════════════════════════════════════════════════════════
+FINAL: The translation of 'The quick brown fox jumps over the lazy dog' to French is: 'Le renard brun rapide saute par-dessus le chien paresseux'.
+══════════════════════════════════════════════════════════════════════════════
+

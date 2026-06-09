@@ -1,0 +1,1 @@
+Translate 'The quick brown fox jumps over the lazy dog' to French.

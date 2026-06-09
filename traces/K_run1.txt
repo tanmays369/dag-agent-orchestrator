@@ -1,0 +1,79 @@
+[06/09/26 10:34:22] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 10:34:23] INFO     response:                                lib.rs:444
+                             https://grokipedia.com/api/typeahead?que           
+                             ry=current+population+and+growth+rate+of           
+                             +Cairo&limit=1 200                                 
+[06/09/26 10:34:24] INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=opensearch&profile=fuzzy&limit=1&searc           
+                             h=current%20population%20and%20growth%20           
+                             rate%20of%20Cairo 200                              
+                    INFO     response:                                lib.rs:444
+                             https://search.yahoo.com/search;_ylt=mKb           
+                             JdbJNoZ0FPHywRLQWgZ2Y;_ylu=KNO86JroyBmIc           
+                             gJAqtJi8sxHN6Ad5MKiGjUftZyInQS4NuQ?p=cur           
+                             rent+population+and+growth+rate+of+Cairo           
+                              200                                               
+[06/09/26 10:34:26] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 10:34:26] INFO     response:                                lib.rs:444
+                             https://www.google.com/search?q=current+           
+                             population+and+growth+rate+of+Cairo&filt           
+                             er=1&start=0&hl=en-US&lr=lang_en&cr=coun           
+                             tryUS 200                                          
+                    INFO     response:                                lib.rs:444
+                             https://grokipedia.com/api/typeahead?que           
+                             ry=current+population+and+growth+rate+of           
+                             +Lagos&limit=1 200                                 
+[06/09/26 10:34:27] INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=opensearch&profile=fuzzy&limit=1&searc           
+                             h=current%20population%20and%20growth%20           
+                             rate%20of%20Lagos 200                              
+[06/09/26 10:34:27] INFO     response: https://www.startpage.com/ 200 lib.rs:444
+[06/09/26 10:34:28] INFO     response:                                lib.rs:444
+                             https://www.google.com/search?q=current+           
+                             population+and+growth+rate+of+Lagos&filt           
+                             er=1&start=0&hl=en-US&lr=lang_en&cr=coun           
+                             tryUS 200                                          
+[06/09/26 10:34:28] INFO     response:                                lib.rs:444
+                             https://www.startpage.com/sp/search 200            
+[06/09/26 10:34:29] INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+[06/09/26 10:34:29] INFO     response:                                lib.rs:444
+                             https://www.mojeek.com/search?q=current+           
+                             population+and+growth+rate+of+Lagos 200            
+[06/09/26 10:34:30] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 10:34:30] INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+[06/09/26 10:34:31] INFO     response:                                lib.rs:444
+                             https://grokipedia.com/api/typeahead?que           
+                             ry=current+population+and+growth+rate+of           
+                             +Kinshasa&limit=1 200                              
+                    INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=opensearch&profile=fuzzy&limit=1&searc           
+                             h=current%20population%20and%20growth%20           
+                             rate%20of%20Kinshasa 200                           
+[06/09/26 10:34:32] INFO     response:                                lib.rs:444
+                             https://search.brave.com/search?q=curren           
+                             t+population+and+growth+rate+of+Kinshasa           
+                             &source=web 200                                    
+                    INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+[06/09/26 10:34:53] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 10:34:59] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 10:35:29] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 10:35:30] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    

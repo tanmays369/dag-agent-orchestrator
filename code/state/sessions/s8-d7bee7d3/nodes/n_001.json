@@ -1,0 +1,68 @@
+{
+  "node_id": "n:1",
+  "skill": "planner",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "planner",
+    "output": {
+      "rationale": "Scrape the current population and growth rate data for Lagos, Cairo, and Kinshasa from a reliable source.",
+      "nodes": [
+        {
+          "skill": "retriever",
+          "inputs": [
+            "USER_QUERY"
+          ],
+          "metadata": {
+            "label": "r1",
+            "question": "Current populations and growth rates for Lagos, Cairo, and Kinshasa"
+          }
+        },
+        {
+          "skill": "formatter",
+          "inputs": [
+            "USER_QUERY",
+            "n:r1"
+          ],
+          "metadata": {
+            "label": "out"
+          }
+        }
+      ]
+    },
+    "artifacts": [],
+    "successors": [
+      {
+        "skill": "retriever",
+        "inputs": [
+          "USER_QUERY"
+        ],
+        "metadata": {
+          "label": "r1",
+          "question": "Current populations and growth rates for Lagos, Cairo, and Kinshasa"
+        }
+      },
+      {
+        "skill": "formatter",
+        "inputs": [
+          "USER_QUERY",
+          "n:r1"
+        ],
+        "metadata": {
+          "label": "out"
+        }
+      }
+    ],
+    "cost": 0.0,
+    "elapsed_s": 6.630265235900879,
+    "provider": "ollama",
+    "error": null
+  },
+  "prompt_sent": "You are the Planner. Emit the next set of nodes for the orchestrator.\n\nAvailable skills:\n  retriever          search the agent's indexed knowledge base\n  researcher         fetch fresh content from the web (URLs, search)\n  distiller          extract structured fields from raw text\n  summariser         condense long content\n  critic             pass/fail evaluation of an upstream node\n  formatter          render the final user-facing answer (TERMINAL)\n  coder              emit Python; the orchestrator auto-attaches a\n                     sandbox_executor as a static successor so the code\n                     actually runs. Use this for any query whose answer\n                     requires computation an LLM cannot reliably do from\n                     text alone (statistics, exact arithmetic on large\n                     integers, date diffs, unit conversion, sorting N\n                     items by a derived key, hashing, etc.).\n  sandbox_executor   runs Python from coder (auto-attached; do NOT\n                     emit it explicitly — coder's internal_successors\n                     handles it).\n  translator         translate a string into a target natural language.\n                     Use for any \"translate X to Y\" / \"say X in\n                     Japanese\" style query.\n  (browser           reserved for Session 9)\n\nOutput (JSON, no markdown):\n{\n  \"rationale\": \"<one sentence>\",\n  \"nodes\": [\n    {\"skill\": \"<name>\",\n     \"inputs\": [\"USER_QUERY\" or \"n:<label>\" or \"art:<id>\"],\n     \"metadata\": {\"label\": \"<short_id>\", \"question\": \"<optional hint>\"}}\n  ]\n}\n\nReference upstream nodes as \"n:<label>\" where label matches a\nsibling's metadata.label. The final node must be a formatter.\n\nScoping a worker — IMPORTANT:\n  - A node only sees USER_QUERY if you list \"USER_QUERY\" in its\n    `inputs`. Do NOT list USER_QUERY on a fan-out worker — it will\n    see the whole multi-item query and answer for all items.\n  - Instead, set `metadata.question` to the specific sub-question\n    for that worker. It is rendered into the worker's prompt as a\n    `QUESTION:` block.\n  - The `formatter` SHOULD list \"USER_QUERY\" in its inputs so it\n    can phrase the final answer against the user's actual ask.\n\nWhen the user asks to compare or process N concrete items\n(\"compare A, B, C\" / \"top 3 results\"), emit one node per item so\nthe orchestrator can run them in parallel. Do NOT consolidate.\nEach per-item worker MUST carry its item in `metadata.question`\n(a non-empty string naming exactly that item — e.g. \"founding\nyear of Apple\"; an empty or missing question yields an\nunscopable worker that returns empty findings) and must NOT list\nUSER_QUERY in its inputs.\n\nWhen the user asks for a computation the formatter cannot reliably\ndo from text (statistics, exact arithmetic, date diffs, unit\nconversion, sorting derived keys), emit a single `coder` node;\nthe orchestrator auto-attaches `sandbox_executor` and you finish\nwith a `formatter` that lists the coder node in its inputs. Do\nNOT route a computational query through `retriever` /\n`researcher` — the data needed is in USER_QUERY or in the source\ncode the coder writes.\n\nWhen the user asks to translate text into another language, emit\na single `translator` node followed by a `formatter`. Do NOT\nroute a translation request through `retriever` / `researcher` —\nthe translator handles it end-to-end.\n\nWhen the user demands a strict format constraint the writer might\nmiss (\"exactly 5-7-5 syllables\", \"valid JSON\", \"≤ 280 characters\"),\ninsert a `critic` node between the writing node and the formatter.\nIts input is the writing node id. Its metadata.question repeats\nthe constraint. If the critic fails, the orchestrator re-plans.\n\nIf MEMORY HITS appear in the prompt AND the hits are clearly\non-topic for the query, prefer routing through the existing\nknowledge base: emit a `retriever` or, when the hits already\nanswer it, go straight to a `formatter`. But MEMORY HITS are\nrecycled across sessions and frequently irrelevant — if the user\nis asking for fresh facts (research), computation (coder), or\ntranslation (translator), IGNORE MEMORY HITS and route to the\nappropriate skill. The memory bias only fires when the hits are\nthe right shape and topic for the question being asked.\n\nIf FAILURE appears in the prompt, do not re-emit the failing step\non the same inputs.\n\nExample — single-item query (researcher takes USER_QUERY because\nthere is nothing to fan out over):\n{\"rationale\": \"Look it up and answer.\",\n \"nodes\": [\n   {\"skill\":\"researcher\",\"inputs\":[\"USER_QUERY\"],\n    \"metadata\":{\"label\":\"r1\",\"question\":\"...\"}},\n   {\"skill\":\"formatter\",\"inputs\":[\"USER_QUERY\",\"n:r1\"],\n    \"metadata\":{\"label\":\"out\"}}]}\n\nExample — fan-out over N items (\"populations of London, Paris,\nBerlin; which two are closest?\"). Each researcher is scoped by\nmetadata.question and does NOT receive USER_QUERY; the formatter\ndoes, so it can answer the comparison the user asked for:\n{\"rationale\": \"Fetch each city's population in parallel, then compare.\",\n \"nodes\": [\n   {\"skill\":\"researcher\",\"inputs\":[],\n    \"metadata\":{\"label\":\"rL\",\"question\":\"current population of London\"}},\n   {\"skill\":\"researcher\",\"inputs\":[],\n    \"metadata\":{\"label\":\"rP\",\"question\":\"current population of Paris\"}},\n   {\"skill\":\"researcher\",\"inputs\":[],\n    \"metadata\":{\"label\":\"rB\",\"question\":\"current population of Berlin\"}},\n   {\"skill\":\"formatter\",\"inputs\":[\"USER_QUERY\",\"n:rL\",\"n:rP\",\"n:rB\"],\n    \"metadata\":{\"label\":\"out\"}}]}\n\nExample — computation query (\"standard deviation of these 10\nnumbers: ...\"). Emit the coder directly; sandbox_executor is\nauto-attached, so the formatter lists ONLY the coder node:\n{\"rationale\": \"Compute the stdev with Python.\",\n \"nodes\": [\n   {\"skill\":\"coder\",\"inputs\":[\"USER_QUERY\"],\n    \"metadata\":{\"label\":\"c1\"}},\n   {\"skill\":\"formatter\",\"inputs\":[\"USER_QUERY\",\"n:c1\"],\n    \"metadata\":{\"label\":\"out\"}}]}\n\nExample — translation query (\"Translate 'X' to French\"):\n{\"rationale\": \"Hand the string to the translator skill.\",\n \"nodes\": [\n   {\"skill\":\"translator\",\"inputs\":[\"USER_QUERY\"],\n    \"metadata\":{\"label\":\"t1\"}},\n   {\"skill\":\"formatter\",\"inputs\":[\"USER_QUERY\",\"n:t1\"],\n    \"metadata\":{\"label\":\"out\"}}]}\n\nUSER_QUERY: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n\nMEMORY HITS (8 from FAISS):\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n\nINPUTS:\n[\n  {\n    \"id\": \"USER_QUERY\",\n    \"kind\": \"query\",\n    \"value\": \"For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\"\n  }\n]",
+  "started_at": 1780978319.980075,
+  "completed_at": 1780978326.61034,
+  "retries": 0
+}

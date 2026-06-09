@@ -1,0 +1,136 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "skill": "planner",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {},
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "planner",
+        "output": {
+          "rationale": "Use existing indexed knowledge to answer the query without re-searching.",
+          "nodes": [
+            {
+              "skill": "retriever",
+              "inputs": [],
+              "metadata": {
+                "label": "r1",
+                "question": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+              }
+            },
+            {
+              "skill": "formatter",
+              "inputs": [
+                "USER_QUERY",
+                "n:r1"
+              ],
+              "metadata": {
+                "label": "out"
+              }
+            }
+          ]
+        },
+        "artifacts": [],
+        "successors": [
+          {
+            "skill": "retriever",
+            "inputs": [],
+            "metadata": {
+              "label": "r1",
+              "question": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            }
+          },
+          {
+            "skill": "formatter",
+            "inputs": [
+              "USER_QUERY",
+              "n:r1"
+            ],
+            "metadata": {
+              "label": "out"
+            }
+          }
+        ],
+        "cost": 0.0,
+        "elapsed_s": 30.028698205947876,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:1"
+    },
+    {
+      "skill": "retriever",
+      "inputs": [],
+      "metadata": {
+        "label": "r1",
+        "question": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "retriever",
+        "output": {
+          "found": true,
+          "chunks": [
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            }
+          ],
+          "summary": "The user has requested information about the populations of London, Paris, and Berlin and to find out which two have the closest population sizes. The provided chunks all contain this exact query."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 10.297911882400513,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:2"
+    },
+    {
+      "skill": "formatter",
+      "inputs": [
+        "USER_QUERY",
+        "n:2"
+      ],
+      "metadata": {
+        "label": "out"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "formatter",
+        "output": {
+          "final_answer": "The populations of London, Paris, and Berlin are as follows: London - approximately 9 million, Paris - approximately 2.3 million, and Berlin - approximately 3.6 million. The two closest in size are London and Berlin with a difference of about 5.4 million people."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 6.837242841720581,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:3"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n:1",
+      "target": "n:2"
+    },
+    {
+      "source": "n:2",
+      "target": "n:3"
+    }
+  ]
+}

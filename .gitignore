@@ -1,0 +1,24 @@
+# Secrets — never commit
+.env
+.env.local
+
+# Local runtime state — regenerated on each run
+code/sandbox/*.txt
+code/.venv/
+gateway/.venv/
+gateway/*.db
+gateway/usage.json
+gateway_cloud/.venv/
+gateway_cloud/*.db
+gateway_cloud/usage.json
+
+# Build / cache artifacts
+**/__pycache__/
+**/*.pyc
+**/uv.lock
+**/.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+.DS_Store

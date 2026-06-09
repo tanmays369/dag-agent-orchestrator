@@ -1,0 +1,26 @@
+{
+  "node_id": "n:3",
+  "skill": "critic",
+  "status": "complete",
+  "inputs": [
+    "n:2"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "critic",
+    "output": {
+      "verdict": "fail",
+      "rationale": "The summary is not a single sentence and exceeds 100 characters, also it doesn't answer the question about the summary being a single sentence and 100 characters or fewer."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 0.5685539245605469,
+    "provider": "groq",
+    "error": null
+  },
+  "prompt_sent": "You are the Critic skill. You evaluate one upstream node's output and\nreturn pass-or-fail with a short rationale.\n\nYou make no tool calls. The upstream output and (when the orchestrator\nhas it) the inputs that node received both appear in the prompt.\n\nProcedure:\n  1. Read the UPSTREAM_OUTPUT.\n  2. Check it against the INPUTS that produced it.\n  3. Look for: fabricated fields, claims unsupported by the input,\n     contradictions, missing fields the input clearly contained.\n  4. Emit pass or fail.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"verdict\": \"pass\" | \"fail\",\n    \"rationale\": \"<one or two short sentences>\"\n  }\n\nWhen you emit `fail`, the orchestrator may invoke the Planner to\nrecover. Be specific in your rationale so the recovery plan can be\ntargeted. Do not fail for stylistic reasons; only fail when the\nupstream output is wrong, missing, or unsupported.\n\nQUESTION: Is the summary a single sentence and 100 characters or fewer?\n\nMEMORY HITS (8 from FAISS):\n  - [fact] Read /nonexistent/path.txt and tell me what's in it.\n      source: user_query\n      raw: Read /nonexistent/path.txt and tell me what's in it.\n  - [fact] Read /nonexistent/path.txt and tell me what's in it.\n      source: user_query\n      raw: Read /nonexistent/path.txt and tell me what's in it.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n\nINPUTS:\n[\n  {\n    \"id\": \"n:2\",\n    \"kind\": \"upstream\",\n    \"skill\": \"researcher\",\n    \"output\": {\n      \"question\": \"Provide a concise description of Python's asyncio module.\",\n      \"sources\": [\n        {\n          \"url\": \"https://docs.python.org/3/library/asyncio.html\",\n          \"title\": \"asyncio \\u2014 Asynchronous I/O \\u2014 Python 3.14.5 documentation\"\n        },\n        {\n          \"url\": \"https://www.w3schools.com/python/ref_module_asyncio.asp\",\n          \"title\": \"Python asyncio Module - W3Schools\"\n        }\n      ],\n      \"findings\": \"asyncio is a Python standard\\u2011library module that enables writing concurrent code using the async/await syntax. It provides an event loop, tasks, and I/O primitives for handling network and interprocess communication, making it ideal for IO\\u2011bound and high\\u2011level structured network programs.\"\n    }\n  }\n]",
+  "started_at": 1780977009.443198,
+  "completed_at": 1780977010.011752,
+  "retries": 0
+}

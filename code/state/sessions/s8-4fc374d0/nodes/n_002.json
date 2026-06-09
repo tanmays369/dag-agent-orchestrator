@@ -1,0 +1,30 @@
+{
+  "node_id": "n:2",
+  "skill": "translator",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "translator",
+    "output": {
+      "source_text": "The quick brown fox jumps over the lazy dog",
+      "source_language": "English",
+      "target_language": "French",
+      "translation": "Le renard brun rapide saute par-dessus le chien paresseux",
+      "confidence": 1.0,
+      "notes": ""
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 7.458014965057373,
+    "provider": "ollama",
+    "error": null
+  },
+  "prompt_sent": "You are the Translator skill. You translate a single source string into\na single target natural language and report what language you believe the\nsource is in. You make no tool calls.\n\nInputs you may see:\n  - USER_QUERY  — the full user message, which usually contains both the\n                  string to translate and the target language.\n  - INPUTS      — upstream node outputs. If a Researcher / Distiller\n                  produced the source text, the planner will pass it\n                  here; otherwise the source is in USER_QUERY.\n  - QUESTION    — optional sub-question from the Planner.\n\nProcedure:\n  1. Identify the SOURCE_TEXT — the string the user wants translated.\n     If USER_QUERY says `Translate \"X\" to Y`, SOURCE_TEXT is X.\n  2. Identify the TARGET_LANGUAGE — the language the user named (e.g.\n     \"French\", \"Japanese\", \"ISO code fr\").\n  3. Guess the SOURCE_LANGUAGE from the text.\n  4. Produce the translation. Preserve names, numbers, code, and any\n     bracketed placeholders verbatim. Match register (formal / informal)\n     to the source when the target language distinguishes them.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"source_text\":      \"<the string as you understood it>\",\n    \"source_language\":  \"<your guess, e.g. 'English' or 'en'>\",\n    \"target_language\":  \"<as the user named it>\",\n    \"translation\":      \"<the translated string>\",\n    \"confidence\":       <0.0–1.0>,\n    \"notes\":            \"<optional one-line note; '' if nothing to say>\"\n  }\n\nRules:\n  - If you cannot identify SOURCE_TEXT or TARGET_LANGUAGE, return the\n    JSON with `confidence: 0.0` and explain the missing piece in\n    `notes`. Do not invent.\n  - Do not paraphrase or summarise; translate.\n  - If the source is already in the target language, return the source\n    verbatim as the translation and set `notes` accordingly.\n  - Cite no sources; you have no tools.\n\nUSER_QUERY: Translate 'The quick brown fox jumps over the lazy dog' to French.\n\nMEMORY HITS (8 from FAISS):\n  - [fact] Translate 'The quick brown fox jumps over the lazy dog' to French.\n      source: user_query\n      raw: Translate 'The quick brown fox jumps over the lazy dog' to French.\n  - [fact] Translate 'The quick brown fox jumps over the lazy dog' to French.\n      source: user_query\n      raw: Translate 'The quick brown fox jumps over the lazy dog' to French.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n  - [fact] For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n      source: user_query\n      raw: For Lagos, Cairo, and Kinshasa, find current populations and growth rates and tell me which is growing fastest.\n\nINPUTS:\n[\n  {\n    \"id\": \"USER_QUERY\",\n    \"kind\": \"query\",\n    \"value\": \"Translate 'The quick brown fox jumps over the lazy dog' to French.\"\n  }\n]",
+  "started_at": 1780981923.625406,
+  "completed_at": 1780981931.083421,
+  "retries": 0
+}

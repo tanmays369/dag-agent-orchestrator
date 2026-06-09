@@ -1,0 +1,137 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "skill": "planner",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {},
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "planner",
+        "output": {
+          "rationale": "Summarize the asyncio module in 100 characters or fewer.",
+          "nodes": [
+            {
+              "skill": "summariser",
+              "inputs": [
+                "USER_QUERY"
+              ],
+              "metadata": {
+                "label": "s1",
+                "question": "one-sentence summary of Python's asyncio module for Twitter"
+              }
+            },
+            {
+              "skill": "formatter",
+              "inputs": [
+                "USER_QUERY",
+                "n:s1"
+              ],
+              "metadata": {
+                "label": "out"
+              }
+            }
+          ]
+        },
+        "artifacts": [],
+        "successors": [
+          {
+            "skill": "summariser",
+            "inputs": [
+              "USER_QUERY"
+            ],
+            "metadata": {
+              "label": "s1",
+              "question": "one-sentence summary of Python's asyncio module for Twitter"
+            }
+          },
+          {
+            "skill": "formatter",
+            "inputs": [
+              "USER_QUERY",
+              "n:s1"
+            ],
+            "metadata": {
+              "label": "out"
+            }
+          }
+        ],
+        "cost": 0.0,
+        "elapsed_s": 14.917695999145508,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:1"
+    },
+    {
+      "skill": "summariser",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {
+        "label": "s1",
+        "question": "one-sentence summary of Python's asyncio module for Twitter"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "summariser",
+        "output": {
+          "summary": "Asyncio in Python lets you write single-threaded concurrent code using coroutines, multiplexing I/O access over sockets and other resources.",
+          "preserved_facts": [
+            "Python's asyncio module",
+            "lets you write single-threaded concurrent code",
+            "using coroutines",
+            "multiplexes I/O access over sockets and other resources"
+          ]
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 7.370853900909424,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:2"
+    },
+    {
+      "skill": "formatter",
+      "inputs": [
+        "USER_QUERY",
+        "n:2"
+      ],
+      "metadata": {
+        "label": "out"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "formatter",
+        "output": {
+          "final_answer": "Asyncio in Python lets you write single-threaded concurrent code using coroutines, handling I/O efficiently."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 5.793813943862915,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:3"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n:2",
+      "target": "n:3"
+    }
+  ]
+}

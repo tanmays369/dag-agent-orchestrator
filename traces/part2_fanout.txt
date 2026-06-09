@@ -1,0 +1,140 @@
+[06/09/26 09:23:28] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:23:29] INFO     response:                                lib.rs:444
+                             https://grokipedia.com/api/typeahead?que           
+                             ry=Google+founding+year&limit=1 200                
+                    INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=opensearch&profile=fuzzy&limit=1&searc           
+                             h=Google%20founding%20year 200                     
+[06/09/26 09:23:30] INFO     response:                                lib.rs:444
+                             https://www.google.com/search?q=Google+f           
+                             ounding+year&filter=1&start=0&hl=en-US&l           
+                             r=lang_en&cr=countryUS 200                         
+                    INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+[06/09/26 09:23:31] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:23:33] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:23:35] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:23:36] INFO     response:                                lib.rs:444
+                             https://grokipedia.com/api/typeahead?que           
+                             ry=founding+year+of+Microsoft&limit=1              
+                             200                                                
+                    INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=opensearch&profile=fuzzy&limit=1&searc           
+                             h=founding%20year%20of%20Microsoft 200             
+[06/09/26 09:23:38] INFO     response:                                lib.rs:444
+                             https://www.mojeek.com/search?q=founding           
+                             +year+of+Microsoft 200                             
+                    INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+[06/09/26 09:24:05] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:24:06] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:24:30] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:24:48] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:25:03] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:25:51] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:26:33] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:26:34] INFO     response:                                lib.rs:444
+                             https://grokipedia.com/api/typeahead?que           
+                             ry=Google+founding+year&limit=1 200                
+                    INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=opensearch&profile=fuzzy&limit=1&searc           
+                             h=Google%20founding%20year 200                     
+                    INFO     HTTP Request: POST                  _client.py:1025
+                             https://html.duckduckgo.com/html/                  
+                             "HTTP/2 202 Accepted"                              
+[06/09/26 09:26:36] INFO     response:                                lib.rs:444
+                             https://yandex.com/search/site/?text=Goo           
+                             gle+founding+year&web=1&searchid=8812584           
+                              200                                               
+                    INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:27:02] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+                    WARNING  Tool '' not listed, no validation     server.py:488
+                             will be performed                                  
+[06/09/26 09:27:10] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:27:47] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:27:48] INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=opensearch&profile=fuzzy&limit=1&searc           
+                             h=markdown 200                                     
+                    INFO     response:                                lib.rs:444
+                             https://en.wikipedia.org/w/api.php?actio           
+                             n=query&format=json&prop=extracts&titles           
+                             =Markdown&explaintext=0&exintro=0&redire           
+                             cts=1 200                                          
+[06/09/26 09:27:49] INFO     response:                                lib.rs:444
+                             https://grokipedia.com/api/typeahead?que           
+                             ry=markdown&limit=1 200                            
+                    INFO     response:                                lib.rs:444
+                             https://www.google.com/search?q=markdown           
+                             &filter=1&start=0&hl=en-US&lr=lang_en&cr           
+                             =countryUS 200                                     
+[06/09/26 09:27:50] INFO     response:                                lib.rs:444
+                             https://search.yahoo.com/search;_ylt=D-2           
+                             aUyJMQB8xNlYd-WVmXmV3;_ylu=cKfFbG13atrDc           
+                             mZE6Xqv4PSYA4AMKqxvDQtShKAatKrR4Wg?p=mar           
+                             kdown 200                                          
+[06/09/26 09:27:51] INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+                    INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:27:52] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+                    INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:27:55] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:27:56] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:28:03] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:28:10] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:28:17] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:28:24] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+[06/09/26 09:28:32] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+
+══════════════════════════════════════════════════════════════════════════════
+session s8-36ebcff7  ─  query: Compare the founding years of Google, Apple, and Microsoft and tell me which is the oldest.
+══════════════════════════════════════════════════════════════════════════════
+[memory.read] 8 hit(s) visible to every skill this run
+[memory.remember] classifier failed (HTTPStatusError("Server error '502 Bad Gateway' for url 'http://localhost:8109/v1/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502")); falling back to fact-write
+[n:1] planner            complete (1.1s)
+[n:2] researcher         complete (83.1s)
+[n:3] researcher         failed   (0.0s)  err=exception: ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  ↪ recovery (upstream_failure): planner node n:7 queued for n:3
+[n:4] researcher         complete (184.3s)
+[n:7] planner            complete (1.2s)
+[n:8] researcher         complete (121.0s)
+[n:9] researcher         complete (23.8s)
+[n:10] researcher         complete (114.1s)
+[n:11] coder              complete (1.7s)
+[n:12] formatter          complete (0.5s)
+[n:13] sandbox_executor   complete (0.0s)
+
+══════════════════════════════════════════════════════════════════════════════
+FINAL: Microsoft is the oldest, having been founded in 1975. Apple was founded in 1976, and Google in 1998.
+══════════════════════════════════════════════════════════════════════════════
+

@@ -1,0 +1,20 @@
+# V8 agent → provider pinning. Map a skill name (the `agent` field on
+# /v1/chat) to a preferred provider name. Callers can still override
+# per-call by sending provider=... explicitly.
+#
+# Local-first pinning: with gemma:latest in Ollama on this machine, the
+# chat-heavy skills go local (no rate limits, no quota cost). researcher
+# is intentionally LEFT OUT of the map — it uses web_search/fetch_url
+# tools and gemma is not in the gateway's OLLAMA_TOOL_MODELS whitelist,
+# so leaving it unpinned lets the failover loop walk to the next
+# provider on ollama's prompted-fallback flakiness.
+
+planner: ollama
+distiller: ollama
+summariser: ollama
+critic: ollama
+formatter: ollama
+retriever: ollama
+sandbox_executor: ollama
+coder: ollama
+browser: ollama

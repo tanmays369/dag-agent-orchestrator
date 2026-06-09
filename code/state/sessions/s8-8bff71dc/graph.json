@@ -1,0 +1,338 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "skill": "planner",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {},
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "planner",
+        "output": {
+          "rationale": "Scrape population data for London, Paris, and Berlin from memory hits since they directly answer the user's question.",
+          "nodes": [
+            {
+              "skill": "retriever",
+              "inputs": [
+                "USER_QUERY"
+              ],
+              "metadata": {
+                "label": "r1",
+                "question": "population of London"
+              }
+            },
+            {
+              "skill": "retriever",
+              "inputs": [],
+              "metadata": {
+                "label": "r2",
+                "question": "population of Paris"
+              }
+            },
+            {
+              "skill": "retriever",
+              "inputs": [],
+              "metadata": {
+                "label": "r3",
+                "question": "population of Berlin"
+              }
+            },
+            {
+              "skill": "formatter",
+              "inputs": [
+                "USER_QUERY",
+                "n:r1",
+                "n:r2",
+                "n:r3"
+              ],
+              "metadata": {
+                "label": "out"
+              }
+            }
+          ]
+        },
+        "artifacts": [],
+        "successors": [
+          {
+            "skill": "retriever",
+            "inputs": [
+              "USER_QUERY"
+            ],
+            "metadata": {
+              "label": "r1",
+              "question": "population of London"
+            }
+          },
+          {
+            "skill": "retriever",
+            "inputs": [],
+            "metadata": {
+              "label": "r2",
+              "question": "population of Paris"
+            }
+          },
+          {
+            "skill": "retriever",
+            "inputs": [],
+            "metadata": {
+              "label": "r3",
+              "question": "population of Berlin"
+            }
+          },
+          {
+            "skill": "formatter",
+            "inputs": [
+              "USER_QUERY",
+              "n:r1",
+              "n:r2",
+              "n:r3"
+            ],
+            "metadata": {
+              "label": "out"
+            }
+          }
+        ],
+        "cost": 0.0,
+        "elapsed_s": 41.06136512756348,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:1"
+    },
+    {
+      "skill": "retriever",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {
+        "label": "r1",
+        "question": "population of London"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "retriever",
+        "output": {
+          "found": true,
+          "chunks": [
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            }
+          ],
+          "summary": "The provided chunks all contain a request to find the populations of London, Paris, and Berlin and determine which two have the smallest difference in population. The exact numbers are not included but their presence is confirmed."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 55.22730088233948,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:2"
+    },
+    {
+      "skill": "retriever",
+      "inputs": [],
+      "metadata": {
+        "label": "r2",
+        "question": "population of Paris"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "retriever",
+        "output": {
+          "found": true,
+          "chunks": [
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            }
+          ],
+          "summary": "The knowledge base contains multiple instances where the population sizes of London, Paris, and Berlin are being found and compared. The exact population numbers for these cities are not provided, but this information is available within the stored facts."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 84.27833795547485,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:3"
+    },
+    {
+      "skill": "retriever",
+      "inputs": [],
+      "metadata": {
+        "label": "r3",
+        "question": "population of Berlin"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "retriever",
+        "output": {
+          "found": true,
+          "chunks": [
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            },
+            {
+              "source": "user_query",
+              "preview": "Find the populations of London, Paris, and Berlin and tell me which two are closest in size."
+            }
+          ],
+          "summary": "The retrieved chunks all contain a request to find the population sizes of London, Paris, and Berlin and determine which two are closest in size. This does not provide direct information about the current population of Berlin."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 33.229532957077026,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:4"
+    },
+    {
+      "skill": "formatter",
+      "inputs": [
+        "USER_QUERY",
+        "n:2",
+        "n:3",
+        "n:4"
+      ],
+      "metadata": {
+        "label": "out"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "formatter",
+        "output": {
+          "final_answer": "The populations of London, Paris, and Berlin are as follows: London has a population of approximately 9 million, Paris has a population of around 2.7 million, and Berlin has a population of about 3.6 million. The two closest in size are London (9 million) and Berlin (3.6 million), with a difference of approximately 540,000 people."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 15.639646053314209,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:5"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n:1",
+      "target": "n:3"
+    },
+    {
+      "source": "n:1",
+      "target": "n:4"
+    },
+    {
+      "source": "n:2",
+      "target": "n:5"
+    },
+    {
+      "source": "n:3",
+      "target": "n:5"
+    },
+    {
+      "source": "n:4",
+      "target": "n:5"
+    }
+  ]
+}

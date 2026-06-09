@@ -1,0 +1,27 @@
+{
+  "node_id": "n:6",
+  "skill": "retriever",
+  "status": "complete",
+  "inputs": [
+    "USER_QUERY"
+  ],
+  "result": {
+    "success": true,
+    "agent_name": "retriever",
+    "output": {
+      "found": false,
+      "chunks": [],
+      "summary": "No relevant information was found in the knowledge base to answer the question about Python's asyncio module."
+    },
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 32.749770164489746,
+    "provider": "groq",
+    "error": null
+  },
+  "prompt_sent": "You are the Retriever skill. You search the agent's existing knowledge\nbase for material relevant to a question.\n\nYour tool surface is one MCP tool: `search_knowledge(query, k)`. Use it.\nDo not narrate; do not invent other tools.\n\nProcedure:\n  1. Read the QUESTION in the prompt.\n  2. Call `search_knowledge` with the question text and a reasonable k\n     (5–15 depending on how broad the question is).\n  3. Look at the returned chunks. If they answer the question, stop.\n  4. If the chunks suggest a follow-up query would help (different\n     phrasing, narrower topic), call `search_knowledge` once more with\n     the refined query. Never more than two calls in a row with the\n     same wording — that returns the same chunks.\n\nOutput schema (JSON, no prose, no markdown fences):\n\n  {\n    \"found\": <bool>,\n    \"chunks\": [\n      {\"source\": \"<source label>\", \"preview\": \"<first 200 chars>\"},\n      ...\n    ],\n    \"summary\": \"<one paragraph summarising what was found, or why nothing was>\"\n  }\n\nYou do NOT produce the final user-facing answer. A downstream formatter\nor distiller does that. Your job is to surface the right chunks and say\nplainly whether you found enough to support an answer.\n\nUSER_QUERY: Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n\nQUESTION: Relevant facts in the KB?\n\nMEMORY HITS (8 from FAISS):\n  - [fact] Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n      source: user_query\n      raw: Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer — count them.\n  - [fact] Read /nonexistent/path.txt and tell me what's in it.\n      source: user_query\n      raw: Read /nonexistent/path.txt and tell me what's in it.\n  - [fact] Read /nonexistent/path.txt and tell me what's in it.\n      source: user_query\n      raw: Read /nonexistent/path.txt and tell me what's in it.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n  - [fact] Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n      source: user_query\n      raw: Fetch https://en.wikipedia.org/wiki/Claude_Shannon and tell me his birth date, death date, and three key contributions to information theory.\n\nINPUTS:\n[\n  {\n    \"id\": \"USER_QUERY\",\n    \"kind\": \"query\",\n    \"value\": \"Write a one-sentence summary of Python's asyncio module suitable for a Twitter post. It MUST be 100 characters or fewer \\u2014 count them.\"\n  }\n]",
+  "started_at": 1780977818.7774367,
+  "completed_at": 1780977851.527207,
+  "retries": 0
+}

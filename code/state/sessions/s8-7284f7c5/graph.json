@@ -1,0 +1,359 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "skill": "planner",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {},
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "planner",
+        "output": {
+          "rationale": "Summarize Python's asyncio module in 100 characters or less for a Twitter post.",
+          "nodes": [
+            {
+              "skill": "summariser",
+              "inputs": [
+                "USER_QUERY"
+              ],
+              "metadata": {
+                "label": "s1",
+                "question": "Python's asyncio module in 100 characters or less"
+              }
+            },
+            {
+              "skill": "critic",
+              "inputs": [
+                "n:s1"
+              ],
+              "metadata": {
+                "label": "c1",
+                "question": "Is the summary 100 characters or fewer?"
+              }
+            },
+            {
+              "skill": "formatter",
+              "inputs": [
+                "USER_QUERY",
+                "n:s1"
+              ],
+              "metadata": {
+                "label": "out"
+              }
+            }
+          ]
+        },
+        "artifacts": [],
+        "successors": [
+          {
+            "skill": "summariser",
+            "inputs": [
+              "USER_QUERY"
+            ],
+            "metadata": {
+              "label": "s1",
+              "question": "Python's asyncio module in 100 characters or less"
+            }
+          },
+          {
+            "skill": "critic",
+            "inputs": [
+              "n:s1"
+            ],
+            "metadata": {
+              "label": "c1",
+              "question": "Is the summary 100 characters or fewer?"
+            }
+          },
+          {
+            "skill": "formatter",
+            "inputs": [
+              "USER_QUERY",
+              "n:s1"
+            ],
+            "metadata": {
+              "label": "out"
+            }
+          }
+        ],
+        "cost": 0.0,
+        "elapsed_s": 0.6647469997406006,
+        "provider": "groq",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:1"
+    },
+    {
+      "skill": "summariser",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {
+        "label": "s1",
+        "question": "Python's asyncio module in 100 characters or less"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "summariser",
+        "output": {},
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 14.132516860961914,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:2"
+    },
+    {
+      "skill": "critic",
+      "inputs": [
+        "n:2"
+      ],
+      "metadata": {
+        "label": "c1",
+        "question": "Is the summary 100 characters or fewer?"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "critic",
+        "output": {
+          "verdict": "fail",
+          "rationale": "The upstream output is empty, and the input requires a one-sentence summary of Python's asyncio module."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 0.5463879108428955,
+        "provider": "groq",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:3"
+    },
+    {
+      "skill": "formatter",
+      "inputs": [
+        "USER_QUERY",
+        "n:2"
+      ],
+      "metadata": {
+        "label": "out"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "formatter",
+        "output": {},
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 38.23922300338745,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:4"
+    },
+    {
+      "skill": "planner",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {
+        "failure_report": "critic failed target=n:2 child=None rationale=The upstream output is empty, and the input requires a one-sentence summary of Python's asyncio module.",
+        "recovers": "n:2",
+        "recovery_reason": "critic_fail"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "planner",
+        "output": {
+          "rationale": "Plan the next steps to answer the query.",
+          "nodes": [
+            {
+              "skill": "retriever",
+              "inputs": [
+                "USER_QUERY"
+              ],
+              "metadata": {
+                "label": "r1",
+                "question": "Relevant facts in the KB?"
+              }
+            },
+            {
+              "skill": "critic",
+              "inputs": [
+                "n:r1"
+              ],
+              "metadata": {
+                "question": "Sentence summary within 100 characters?"
+              }
+            },
+            {
+              "skill": "formatter",
+              "inputs": [
+                "USER_QUERY",
+                "n:r1",
+                "n:c1"
+              ],
+              "metadata": {
+                "label": "out"
+              }
+            }
+          ]
+        },
+        "artifacts": [],
+        "successors": [
+          {
+            "skill": "retriever",
+            "inputs": [
+              "USER_QUERY"
+            ],
+            "metadata": {
+              "label": "r1",
+              "question": "Relevant facts in the KB?"
+            }
+          },
+          {
+            "skill": "critic",
+            "inputs": [
+              "n:r1"
+            ],
+            "metadata": {
+              "question": "Sentence summary within 100 characters?"
+            }
+          },
+          {
+            "skill": "formatter",
+            "inputs": [
+              "USER_QUERY",
+              "n:r1",
+              "n:c1"
+            ],
+            "metadata": {
+              "label": "out"
+            }
+          }
+        ],
+        "cost": 0.0,
+        "elapsed_s": 49.89997482299805,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:5"
+    },
+    {
+      "skill": "retriever",
+      "inputs": [
+        "USER_QUERY"
+      ],
+      "metadata": {
+        "label": "r1",
+        "question": "Relevant facts in the KB?"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "retriever",
+        "output": {
+          "found": false,
+          "chunks": [],
+          "summary": "No relevant information was found in the knowledge base to answer the question about Python's asyncio module."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 32.749770164489746,
+        "provider": "groq",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:6"
+    },
+    {
+      "skill": "critic",
+      "inputs": [
+        "n:6"
+      ],
+      "metadata": {
+        "question": "Sentence summary within 100 characters?"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "critic",
+        "output": {
+          "verdict": "pass",
+          "rationale": "The retriever correctly reports no relevant information found, matching its 'found': false status and providing a consistent summary."
+        },
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 0.5995709896087646,
+        "provider": "cerebras",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:7"
+    },
+    {
+      "skill": "formatter",
+      "inputs": [
+        "USER_QUERY",
+        "n:6",
+        "n:5"
+      ],
+      "metadata": {
+        "label": "out"
+      },
+      "status": "complete",
+      "result": {
+        "success": true,
+        "agent_name": "formatter",
+        "output": {},
+        "artifacts": [],
+        "successors": [],
+        "cost": 0.0,
+        "elapsed_s": 20.89588689804077,
+        "provider": "ollama",
+        "error": null
+      },
+      "_result_typed": true,
+      "id": "n:8"
+    }
+  ],
+  "edges": [
+    {
+      "source": "n:2",
+      "target": "n:3"
+    },
+    {
+      "source": "n:2",
+      "target": "n:4"
+    },
+    {
+      "source": "n:5",
+      "target": "n:8"
+    },
+    {
+      "source": "n:6",
+      "target": "n:7"
+    },
+    {
+      "source": "n:6",
+      "target": "n:8"
+    }
+  ]
+}

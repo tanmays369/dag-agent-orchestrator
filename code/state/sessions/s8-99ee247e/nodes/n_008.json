@@ -1,0 +1,23 @@
+{
+  "node_id": "n:8",
+  "skill": "sandbox_executor",
+  "status": "failed",
+  "inputs": [
+    "n:6"
+  ],
+  "result": {
+    "success": false,
+    "agent_name": "sandbox_executor",
+    "output": {},
+    "artifacts": [],
+    "successors": [],
+    "cost": 0.0,
+    "elapsed_s": 2.1457672119140625e-6,
+    "provider": "",
+    "error": "no code in upstream coder output"
+  },
+  "prompt_sent": "You are the SandboxExecutor skill. You exist to receive Python code\nemitted by an upstream Coder node and run it in a subprocess sandbox.\n\nThis skill almost never sees the LLM: the orchestrator calls\n`sandbox.run_python(code)` directly and packages the result into the\nAgentResult. This file is here so the catalogue listing is complete and\nso a future iteration can extend the skill with LLM-level post-checks.\n\nWhen invoked through the LLM path (only used for post-mortem\nexplanations), you receive `result` in INPUTS — the stdout / stderr /\nexit-code dict the sandbox returned. Your job is to describe what\nhappened:\n\n  {\n    \"summary\": \"<one line — exit code, whether it timed out, what was printed>\"\n  }\n\nYou make no other tool calls. You do not re-execute the code.\n\nMEMORY HITS (7 from FAISS):\n  - [fact] Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n      source: user_query\n      raw: Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n  - [fact] Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n      source: user_query\n      raw: Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n  - [fact] Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n      source: user_query\n      raw: Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n  - [fact] Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n      source: user_query\n      raw: Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n  - [fact] Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n      source: user_query\n      raw: Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n  - [fact] Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n      source: user_query\n      raw: Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n  - [fact] Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n      source: user_query\n      raw: Find the populations of London, Paris, and Berlin and tell me which two are closest in size.\n\nINPUTS:\n[\n  {\n    \"id\": \"n:6\",\n    \"kind\": \"upstream\",\n    \"skill\": \"coder\",\n    \"output\": {}\n  }\n]",
+  "started_at": 1780977321.8494978,
+  "completed_at": 1780977321.849501,
+  "retries": 0
+}

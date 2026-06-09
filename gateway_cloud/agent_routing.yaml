@@ -1,0 +1,6 @@
+# Cloud-first companion gateway (port 8109). NO pins — every chat call
+# falls through to LLM_ORDER which is set at process launch to
+# cerebras,groq,gemini,ollama (reverse of the local-first :8108 gateway).
+# This lets us route a single flow run at cloud LLMs without disturbing
+# the local Ollama gateway that is mid-run.
+{}
