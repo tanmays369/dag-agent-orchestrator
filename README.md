@@ -204,38 +204,6 @@ unchanged).
 
 ---
 
-## Files added or modified
-
-```
-modified:
-  code/prompts/coder.md          (filled in — was a stub)
-  code/prompts/planner.md        (added translator to skill list +
-                                  routing examples for coder /
-                                  translator)
-  code/agent_config.yaml         (added translator entry)
-  .env                           (OLLAMA_MODEL=qwen2.5:7b,
-                                  EMBED_OLLAMA_MODEL=nomic-embed-text,
-                                  LLM_ORDER=ollama,groq,cerebras,gemini)
-  gateway/agent_routing.yaml     (chat-heavy skills pinned to ollama
-                                  on the local-first :8108 gateway)
-added:
-  code/prompts/translator.md     (new skill prompt)
-  gateway_cloud/                 (copy of gateway/ with empty
-                                  agent_routing.yaml; second gateway
-                                  instance for cloud-first routing
-                                  on a different port)
-  traces/*.txt                   (captured stdout per query)
-not modified:
-  code/flow.py        code/skills.py      code/persistence.py
-  code/recovery.py    code/mcp_runner.py  code/memory.py
-  code/sandbox.py     code/vector_index.py
-  gateway/main.py     gateway/providers.py gateway/router.py
-  gateway/embedders.py gateway/db.py
-  tests/test_recovery.py
-```
-
----
-
 ## How to run
 
 Prereqs: `uv` installed, Ollama running with `qwen2.5:7b` and
